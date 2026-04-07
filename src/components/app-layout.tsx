@@ -25,10 +25,10 @@ export function AppLayout({ children }: AppLayoutProps) {
   const currentLabel = routeLabels[pathname] ?? pathname
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen overflow-hidden">
       <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((v) => !v)} />
 
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col overflow-hidden">
         {/* Header */}
         <header className="flex h-14 items-center justify-between border-b border-(--gs-border) px-6">
           <div className="flex items-center gap-3">
