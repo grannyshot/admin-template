@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { useAuthStore, selectIsAuthenticated } from '@/features/auth/store'
+import { AppLayout } from '@/components/app-layout'
 
 export const Route = createFileRoute('/_authenticated')({
   beforeLoad: () => {
@@ -11,5 +12,9 @@ export const Route = createFileRoute('/_authenticated')({
 })
 
 function AuthenticatedLayout() {
-  return <Outlet />
+  return (
+    <AppLayout>
+      <Outlet />
+    </AppLayout>
+  )
 }
