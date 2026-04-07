@@ -51,7 +51,7 @@ function LoginPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="flex items-center justify-center min-h-screen bg-(--gs-bg-subtle)">
       <Card padding="lg" className="max-w-sm w-full">
         <h1 className="text-2xl font-bold text-center mb-6">관리자 로그인</h1>
 
