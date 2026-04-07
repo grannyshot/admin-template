@@ -1,11 +1,11 @@
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Button, Input, Card, Field, Alert } from '@grannyshot/ui'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore, selectIsAuthenticated } from '@/features/auth/store'
 
 export const Route = createFileRoute('/login')({
   beforeLoad: () => {
-    if (useAuthStore.getState().isAuthenticated) {
+    if (selectIsAuthenticated(useAuthStore.getState())) {
       throw redirect({ to: '/' })
     }
   },

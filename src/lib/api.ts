@@ -1,8 +1,9 @@
 import ky from 'ky'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@/features/auth/store'
 
 export const api = ky.create({
   prefix: '/api',
+  credentials: 'include',
   hooks: {
     beforeRequest: [
       ({ request }) => {
