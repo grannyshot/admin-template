@@ -1,6 +1,6 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { ThemeProvider, ToastProvider } from '@grannyshot/ui'
+import { ToastProvider } from '@grannyshot/ui'
 import { queryClient } from '@/lib/query-client'
 import { useAuthStore } from '@/features/auth/store'
 
@@ -16,11 +16,9 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    <ThemeProvider defaultTheme="system">
-      <QueryClientProvider client={queryClient}>
-        <ToastProvider />
-        <Outlet />
-      </QueryClientProvider>
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ToastProvider />
+      <Outlet />
+    </QueryClientProvider>
   )
 }
