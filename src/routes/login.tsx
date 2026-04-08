@@ -1,6 +1,6 @@
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
-import { Button, Input, Card, Field, Alert } from '@grannyshot/ui'
+import { Button, Input, Card, Field, Alert, toast } from '@grannyshot/ui'
 import { useAuthStore, selectIsAuthenticated } from '@/features/auth/store'
 
 export const Route = createFileRoute('/login')({
@@ -27,6 +27,7 @@ function LoginPage() {
 
     try {
       await login(email, password)
+      toast.success('로그인 성공')
       await navigate({ to: '/' })
     } catch (err) {
       if (err instanceof Error) {

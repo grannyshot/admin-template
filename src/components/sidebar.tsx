@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Avatar, Button, Separator, Tooltip } from '@grannyshot/ui'
+import { Avatar, Button, Separator, Tooltip, toast } from '@grannyshot/ui'
 import { cn } from '@grannyshot/ui/utils'
 import { useAuthUser } from '@/features/auth/queries'
 import { useAuthStore } from '@/features/auth/store'
@@ -28,6 +28,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
   const handleLogout = async () => {
     await logout()
+    toast.info('로그아웃 되었습니다')
     await navigate({ to: '/login' })
   }
 

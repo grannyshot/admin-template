@@ -11,6 +11,7 @@ import {
   Select,
   Skeleton,
   createListCollection,
+  Alert,
 } from '@grannyshot/ui'
 import { useUsers } from '@/features/users/queries'
 import type { UserFilters } from '@/features/users/types'
@@ -60,7 +61,7 @@ function UsersPage() {
     order: order ?? 'asc',
   }
 
-  const { data, isLoading } = useUsers(filters)
+  const { data, isLoading, error } = useUsers(filters)
 
   // Debounced search
   useEffect(() => {
@@ -164,7 +165,9 @@ function UsersPage() {
       </div>
 
       {/* Table */}
-      {isLoading ? (
+      {error ? (
+        <Alert variant="error">사용자 데이터를 불러오는데 실패했습니다.</Alert>
+      ) : isLoading ? (
         <div className="space-y-3">
           {Array.from({ length: PAGE_SIZE }, (_, i) => (
             <Skeleton key={i} variant="rectangular" />

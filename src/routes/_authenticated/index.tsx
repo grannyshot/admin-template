@@ -15,7 +15,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts'
-import { Card, Tabs, Select, Skeleton, createListCollection } from '@grannyshot/ui'
+import { Card, Tabs, Select, Skeleton, Alert, createListCollection } from '@grannyshot/ui'
 import { useAuthUser } from '@/features/auth/queries'
 import { useDashboardStats, useDashboardCharts } from '@/features/dashboard/queries'
 import { StatCard } from '@/components/stat-card'
@@ -37,8 +37,8 @@ const PIE_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#f43f5e', '#a855f7']
 function DashboardPage() {
   const [period, setPeriod] = useState('7d')
   const { data: user } = useAuthUser()
-  const { data: statsData, isLoading: statsLoading } = useDashboardStats()
-  const { data: chartsData, isLoading: chartsLoading } = useDashboardCharts(period)
+  const { data: statsData, isLoading: statsLoading, error: statsError } = useDashboardStats()
+  const { data: chartsData, isLoading: chartsLoading, error: chartsError } = useDashboardCharts(period)
 
   return (
     <div className="space-y-6 p-8">
@@ -66,6 +66,9 @@ function DashboardPage() {
       </div>
 
       {/* Stats Grid */}
+      {statsError && (
+        <Alert variant="error">통계 데이터를 불러오는데 실패했습니다.</Alert>
+      )}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {statsLoading
           ? Array.from({ length: 4 }).map((_, i) => (
@@ -87,6 +90,9 @@ function DashboardPage() {
       </div>
 
       {/* Charts */}
+      {chartsError && (
+        <Alert variant="error">차트 데이터를 불러오는데 실패했습니다.</Alert>
+      )}
       <Card padding="lg">
         {chartsLoading ? (
           <div className="space-y-4">
