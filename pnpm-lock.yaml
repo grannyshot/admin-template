@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@grannyshot/ui':
-        specifier: ^0.3.2
-        version: 0.3.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.2)
+        specifier: ^0.3.4
+        version: 0.3.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.2)
       '@tailwindcss/vite':
         specifier: ^4.2.2
         version: 4.2.2(vite@8.0.5(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.6.1)(tsx@4.21.0))
@@ -388,8 +388,8 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@grannyshot/ui@0.3.2':
-    resolution: {integrity: sha512-F4lHqiqe1bXdgemWjxgGyS1eWWEvFQav8fPkOmPNOZ7cotR2W0q9gSdB9/CTPVqkhreCN2ekoDYjhgv/UBQnNQ==}
+  '@grannyshot/ui@0.3.4':
+    resolution: {integrity: sha512-Ju40LJxwKuYWhyTW5Swra7Tor/L3N7MqKC+et9/BZltvLRr4NOZWY/nItbwd3zUAyC8ZwvzFM52DVcbSmZ6pwg==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -2488,7 +2488,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@grannyshot/ui@0.3.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.2)':
+  '@grannyshot/ui@0.3.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.2)':
     dependencies:
       '@ark-ui/react': 5.35.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       clsx: 2.1.1

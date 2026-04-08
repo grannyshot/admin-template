@@ -112,22 +112,21 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           {/* Logout button */}
           {collapsed ? (
             <Tooltip content="로그아웃" openDelay={0}>
-              <div className="flex justify-center">
-                <Button variant="ghost" size="sm" onClick={handleLogout}>
-                  <LogOut size={16} />
-                </Button>
-              </div>
+              <button
+                onClick={handleLogout}
+                className="flex w-full items-center justify-center rounded-md px-3 py-2 text-sm font-medium text-(--gs-fg-muted) transition-colors hover:bg-(--gs-bg-subtle)"
+              >
+                <LogOut size={16} />
+              </button>
             </Tooltip>
           ) : (
-            <Button
-              variant="ghost"
-              size="sm"
+            <button
               onClick={handleLogout}
-              className="w-full justify-start gap-3 px-3"
+              className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-(--gs-fg-muted) transition-colors hover:bg-(--gs-bg-subtle)"
             >
               <LogOut size={16} />
               <span>로그아웃</span>
-            </Button>
+            </button>
           )}
         </div>
       </div>
