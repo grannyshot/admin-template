@@ -1,5 +1,6 @@
 import { api } from '@/lib/api'
-import type { User, UserFilters, PaginatedResponse } from './types'
+import type { PaginatedResponse } from '@/types/api'
+import type { User, UserFilters } from './types'
 
 export async function getUsers(filters: UserFilters) {
   const searchParams: Record<string, string | number> = {

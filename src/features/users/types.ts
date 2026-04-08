@@ -1,3 +1,5 @@
+import type { ListParams } from '@/types/api'
+
 export type User = {
   id: string
   name: string
@@ -7,18 +9,6 @@ export type User = {
   createdAt: string
 }
 
-export type UserFilters = {
-  page: number
-  pageSize: number
-  search: string
+export type UserFilters = ListParams & {
   role: string
-  sort: string
-  order: 'asc' | 'desc'
-}
-
-export type PaginatedResponse<T> = {
-  data: T[]
-  total: number
-  page: number
-  pageSize: number
 }

@@ -17,12 +17,12 @@ function LoginPage() {
   const login = useAuthStore((s) => s.login)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const [errors, setErrors] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setError(null)
+    setErrors([])
     setLoading(true)
 
     try {
@@ -30,21 +30,16 @@ function LoginPage() {
       toast.success('로그인 성공')
       await navigate({ to: '/' })
     } catch (err) {
-      if (err instanceof Error) {
-        try {
-          const body = JSON.parse(
-            (err as Error & { response?: Response }).response
-              ? await (
-                  err as Error & { response: Response }
-                ).response.text()
-              : '',
-          ) as { message?: string }
-          setError(body.message ?? '로그인에 실패했습니다')
-        } catch {
-          setError('로그인에 실패했습니다')
+      try {
+        const response = (err as { response?: Response }).response
+        if (response) {
+          const body = (await response.json()) as { message?: string[] }
+          setErrors(body.message ?? ['로그인에 실패했습니다'])
+        } else {
+          setErrors(['로그인에 실패했습니다'])
         }
-      } else {
-        setError('로그인에 실패했습니다')
+      } catch {
+        setErrors(['로그인에 실패했습니다'])
       }
     } finally {
       setLoading(false)
@@ -56,9 +51,13 @@ function LoginPage() {
       <Card padding="lg" className="max-w-sm w-full">
         <h1 className="text-2xl font-bold text-center mb-6">관리자 로그인</h1>
 
-        {error && (
+        {errors.length > 0 && (
           <Alert variant="error" className="mb-4">
-            {error}
+            {errors.length === 1 ? errors[0] : (
+              <ul className="list-disc pl-4">
+                {errors.map((msg, i) => <li key={i}>{msg}</li>)}
+              </ul>
+            )}
           </Alert>
         )}
 

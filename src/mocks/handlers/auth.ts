@@ -17,7 +17,7 @@ export const authHandlers = [
     }
 
     return HttpResponse.json(
-      { message: '이메일 또는 비밀번호가 올바르지 않습니다' },
+      { message: ['이메일 또는 비밀번호가 올바르지 않습니다'] },
       { status: 401 },
     )
   }),
@@ -27,7 +27,7 @@ export const authHandlers = [
 
     if (!authorization) {
       return HttpResponse.json(
-        { message: '인증이 필요합니다' },
+        { message: ['인증이 필요합니다'] },
         { status: 401 },
       )
     }
@@ -43,7 +43,7 @@ export const authHandlers = [
   http.post('/api/auth/refresh', ({ cookies }) => {
     if (!cookies['refreshToken']) {
       return HttpResponse.json(
-        { message: '인증이 만료되었습니다' },
+        { message: ['인증이 만료되었습니다'] },
         { status: 401 },
       )
     }

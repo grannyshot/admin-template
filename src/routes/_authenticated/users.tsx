@@ -139,7 +139,7 @@ function UsersPage() {
       <div className="mb-6 flex items-center gap-3">
         <h1 className="text-3xl font-bold">사용자 관리</h1>
         {data && (
-          <Badge variant="neutral">{data.total}명</Badge>
+          <Badge variant="neutral">{data.pagination.total}명</Badge>
         )}
       </div>
 
@@ -230,7 +230,7 @@ function UsersPage() {
 
           <div className="mt-4 flex justify-center">
             <Pagination
-              count={data.total}
+              count={data.pagination.total}
               pageSize={PAGE_SIZE}
               page={page ?? 1}
               onPageChange={handlePageChange}

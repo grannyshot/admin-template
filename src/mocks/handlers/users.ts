@@ -105,6 +105,14 @@ export const usersHandlers = [
     const start = (page - 1) * pageSize
     const data = filtered.slice(start, start + pageSize)
 
-    return HttpResponse.json({ data, total, page, pageSize })
+    return HttpResponse.json({
+      data,
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+      },
+    })
   }),
 ]
