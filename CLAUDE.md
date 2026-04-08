@@ -122,6 +122,15 @@ export const userKeys = {
 - **인증 판단**: `selectIsAuthenticated = (state) => state.accessToken !== null`
 - **401 처리**: ky afterResponse 인터셉터 → refresh 시도 → 실패 시 로그아웃
 
+### 다크모드
+
+- `<html class="dark">` 클래스로 전환 (classList 직접 제어 + localStorage)
+- `--gs-*` CSS 변수가 자동으로 다크 값으로 전환
+- ThemeProvider 미사용 (v0.3.2에서 제거됨)
+- 커스텀 컴포넌트에서 색상 지정 시 `bg-(--gs-bg)`, `text-(--gs-fg)` 등 CSS 변수 사용
+- Tailwind `dark:` 프리픽스 사용하지 않음 — `--gs-*` 변수가 자동 대응
+- 동적 DOM(Tooltip 등) 포함 영역에서 `space-y` 금지 → `flex flex-col gap` 사용
+
 ### API 호출 (ky v2)
 
 - `src/lib/api.ts` — 인증 인터셉터가 붙은 공유 ky 인스턴스 (auth 외 API용)
@@ -139,7 +148,7 @@ export const userKeys = {
 - [ ] 타입 에러 없음 (`tsc --noEmit`)
 - [ ] `@grannyshot/ui` 컴포넌트 우선 사용 확인
 - [ ] 반응형 레이아웃 (모바일 대응 불필요, 데스크탑 최소 1280px)
-- [ ] 다크모드 대응 (ThemeProvider 사용)
+- [ ] 다크모드 대응 (`<html class="dark">` + `--gs-*` CSS 변수)
 - [ ] queryKey 팩토리 패턴 사용 확인
 
 ## 문서 참조

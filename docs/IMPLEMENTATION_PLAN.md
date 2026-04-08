@@ -106,64 +106,43 @@ Vite 기본 템플릿을 TanStack Router + 프로바이더 구조로 교체.
 - 로그인 페이지 (@grannyshot/ui 컴포넌트)
 - 보호 라우트 가드 (_authenticated)
 
-### Step 3: 사이드바 레이아웃 + 네비게이션
+### Step 3: 사이드바 레이아웃 + 네비게이션 ✅
 
-인증된 페이지에 접이식 사이드바와 헤더 레이아웃을 적용한다.
+- 접이식 사이드바 (240px ↔ 64px, Tooltip 지원)
+- AppLayout 쉘 (사이드바 + 헤더 Breadcrumb + 콘텐츠)
+- 다크/라이트 테마 토글 (classList + localStorage)
+- 로그아웃 버튼 + Avatar 유저 정보
+- lucide-react 아이콘 사용
 
-| 파일 | 작업 |
-|------|------|
-| `src/components/sidebar.tsx` | 접이식 사이드바 (대시보드, 사용자 관리 메뉴) |
-| `src/components/theme-toggle.tsx` | 다크/라이트 토글 버튼 |
-| `src/components/app-layout.tsx` | 사이드바 + 헤더 + 콘텐츠 영역 쉘 |
-| `src/routes/_authenticated.tsx` | Outlet을 AppLayout으로 감싸기 |
+### Step 4: 대시보드 (통계 카드 + 차트) ✅
 
-**사이드바 기능**:
-- 240px ↔ 64px 접이식 (아이콘 전용 모드)
-- 현재 라우트 하이라이트 (TanStack Router Link active props)
-- 하단: 사용자 Avatar + 이름 + 로그아웃 버튼
+- features/dashboard/ 모듈 (api, queries, keys)
+- 통계 카드 4개 (총 사용자, 활성, 매출, 전환율)
+- Recharts 차트 (AreaChart, BarChart, PieChart)
+- Select 기간 필터 (7일/30일/90일)
+- MSW 핸들러 + Skeleton 로딩
 
-**사용 컴포넌트**: Button(ghost), Separator, Avatar, Tooltip, Breadcrumb
+### Step 5: 데이터 테이블 (사용자 관리) ✅
 
-### Step 4: 대시보드 (통계 카드 + 차트)
+- features/users/ 모듈 (api, queries, keys, types)
+- 100명 한국어 목업 데이터
+- 검색 (디바운스 300ms), 역할 필터, 정렬, 페이지네이션
+- URL search params로 상태 관리
+- EmptyState, Skeleton 로딩
 
-| 파일 | 작업 |
-|------|------|
-| `src/features/dashboard/api.ts` | dashboard API 함수 |
-| `src/features/dashboard/keys.ts` | dashboardKeys 팩토리 |
-| `src/features/dashboard/queries.ts` | useDashboardStats 등 |
-| `src/mocks/handlers/dashboard.ts` | MSW 핸들러 |
-| `src/components/stat-card.tsx` | 통계 카드 컴포넌트 |
-| `src/routes/_authenticated/index.tsx` | 대시보드 페이지 |
+### Step 6: 폴리싱 ✅
 
-**레이아웃**:
-- 상단: 통계 카드 4개 (grid-cols-4)
-- 하단: Tabs로 차트 전환 (AreaChart, BarChart, PieChart)
-- Select 기간 필터
-
-### Step 5: 데이터 테이블 (사용자 관리)
-
-| 파일 | 작업 |
-|------|------|
-| `src/features/users/api.ts` | users API 함수 |
-| `src/features/users/keys.ts` | userKeys 팩토리 |
-| `src/features/users/queries.ts` | useUsers 등 |
-| `src/features/users/types.ts` | User, PaginatedResponse 타입 |
-| `src/mocks/handlers/users.ts` | MSW 핸들러 (100명 목업) |
-| `src/routes/_authenticated/users.tsx` | 데이터 테이블 페이지 |
-
-**테이블 기능**: 검색, 필터, 정렬, 페이지네이션, URL search params
-
-### Step 6: 폴리싱
-
-- Toast 알림 (로그인/로그아웃)
-- Skeleton 로딩 상태
-- Alert 에러 상태
+- Toast 알림 (로그인 성공, 로그아웃)
+- Alert 에러 상태 (대시보드, 사용자 관리)
+- 다크모드 배경색/글자색 수정
+- Tooltip placement: right
+- space-y → flex gap (Tooltip 밀림 방지)
 
 ## 페이지별 컴포넌트 사용 매핑
 
 | 페이지 | @grannyshot/ui 컴포넌트 |
 |--------|------------------------|
-| Root 레이아웃 | ThemeProvider, ToastProvider, Skeleton |
+| Root 레이아웃 | ToastProvider |
 | 로그인 | Card, Field, Input, Button, Alert |
 | 사이드바 | Button(ghost), Separator, Avatar, Tooltip |
 | 헤더 | Breadcrumb, Button(ghost) |
@@ -179,3 +158,5 @@ Vite 기본 템플릿을 TanStack Router + 프로바이더 구조로 교체.
 4. **queryKey 팩토리 패턴**: 하드코딩 금지, `keys.ts`에서 중앙 관리
 5. **MSW cookie 기반 목업**: 실제 백엔드(NestJS) 플로우와 동일하게 동작
 6. **상태 분리**: 인증 토큰 → Zustand, 유저 정보 → TanStack Query, refresh token → cookie
+7. **다크모드**: `<html class="dark">` + `--gs-*` CSS 변수. ThemeProvider 미사용, classList 직접 제어
+8. **space-y 금지**: 동적 DOM(Tooltip 등) 포함 영역에서 `space-y` 대신 `flex gap` 사용
