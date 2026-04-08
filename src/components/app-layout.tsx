@@ -25,7 +25,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   const currentLabel = routeLabels[pathname] ?? pathname
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen overflow-hidden bg-(--gs-bg) text-(--gs-fg)">
       <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((v) => !v)} />
 
       <div className="flex flex-1 flex-col overflow-hidden">

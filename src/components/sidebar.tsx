@@ -76,7 +76,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
           if (collapsed) {
             return (
-              <Tooltip key={item.to} content={item.label} openDelay={0}>
+              <Tooltip key={item.to} content={item.label} openDelay={0} positioning={{ placement: 'right' }}>
                 {linkContent}
               </Tooltip>
             )
@@ -89,7 +89,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
       {/* Bottom section */}
       <div className="mt-auto">
         <Separator />
-        <div className="space-y-2 p-2">
+        <div className="flex flex-col gap-2 p-2">
           {/* User info */}
           <div
             className={cn(
@@ -112,7 +112,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
           {/* Logout button */}
           {collapsed ? (
-            <Tooltip content="로그아웃" openDelay={0}>
+            <Tooltip content="로그아웃" openDelay={0} positioning={{ placement: 'right' }}>
               <button
                 onClick={handleLogout}
                 className="flex w-full items-center justify-center rounded-md px-3 py-2 text-sm font-medium text-(--gs-fg-muted) transition-colors hover:bg-(--gs-bg-subtle)"
